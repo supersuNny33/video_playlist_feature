@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Glorious Moments</title>
+    <style>
+      :root {
+        --primary: linear-gradient(to bottom right, #0a0057, #3f00ee);
+        --secondary: gold;
+        --text: #fff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background-image: var(--primary);
+        font-family: sans-serif;
+        color: var(--text);
+
+        display: flex;
+        align-items: center;
+      }
+
+      .container {
+        width: 100vw;
+
+        display: grid;
+        grid-template-columns: 1.8fr 1.2fr;
+        gap: 1rem;
+
+        padding: 0.5rem 1rem;
+        text-transform: capitalize;
+      }
+
+      @media screen and (max-width: 990px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .main-video,
+      .video-playlist {
+        width: 100%;
+        height: 30rem;
+      }
+
+      .main-video .title {
+        margin-top: 1rem;
+      }
+
+      .video-playlist .title {
+        padding-left: 1rem;
+      }
+
+      .video-playlist > p {
+        padding: 1rem;
+        color: var(--secondary);
+      }
+
+      .video-playlist .videos {
+        height: 70%;
+        overflow-y: auto;
+      }
+
+      .video-playlist .videos::-webkit-scrollbar {
+        width: 0.4rem;
+        border-radius: 0.4rem;
+        background-color: #0005;
+      }
+
+      .video-playlist .videos::-webkit-scrollbar-thumb {
+        border-radius: 0.4rem;
+        background-color: #fff;
+      }
+
+      .video-playlist .videos .video {
+        position: relative;
+        width: 100%;
+        height: 4rem;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 0 1rem;
+        margin-top: 0.1rem;
+        cursor: pointer;
+
+        border-radius: 0.5rem;
+      }
+
+      .video-playlist .videos .video:hover {
+        background-color: #0003;
+      }
+
+      .video-playlist .videos .video.active {
+        background-color: #0003;
+        color: var(--secondary);
+      }
+
+      .main-video video {
+        width: 100%;
+        border-radius: 0.5rem;
+      }
+
+      .video img {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+
+        width: 1.5rem;
+        height: 1.5rem;
+
+        filter: invert(100%);
+      }
+
+      .video-playlist .videos .video.active img {
+        filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(360deg);
+      }
+
+      .video p {
+        margin-left: 2.5rem;
+      }
+
+      .video h3 {
+        width: 23rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        font: 100 1rem sans-serif;
+        padding: 0 0.5rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="container">
+      <section class="main-video">
+        <video
+          src="videos/manipulate text background.mp4"
+          controls
+          autoplay
+          muted
+        ></video>
+        <h3 class="title"></h3>
+      </section>
+
+      <section class="video-playlist">
+        <h3 class="title">Watch Glorious Olympic Moments</h3>
+        <p>Some of Our Favourites &nbsp;</p>
+        <div class="videos"></div>
+      </section>
+    </main>
+    <script>
+      const main_video = document.querySelector(".main-video video");
+      const main_video_title = document.querySelector(".main-video .title");
+      const video_playlist = document.querySelector(".video-playlist .videos");
+
+      let data = [
+        {
+          id: "a1",
+          title: "Neeraj Chopra Final_Tokyo 2020 Replay",
+          name: "Neeraj Chopra Final_Tokyo 2020 Replay.mp4",
+          duration: "3:05",
+        },
+
+        {
+          id: "a2",
+          title:
+            "Neymar penalty seals gold for hosts _ Rio 2016 Olympic Replay",
+          name: "Neymar penalty seals gold for hosts _ Rio 2016 Olympic Replay.mp4",
+          duration: "2:10",
+        },
+
+        {
+          id: "a3",
+          title: "Phelps 200m Butterfly gold_Rio 2016 Replay",
+          name: "Phelps 200m Butterfly gold_Rio 2016 Replay.mp4",
+          duration: "1:32",
+        },
+
+        {
+          id: "a4",
+          title: "Men 100m Final_Rio 2016 Replay",
+          name: "Men 100m Final_Rio 2016 Replay.mp4",
+          duration: "11:42",
+        },
+        {
+          id: "a5",
+          title: "Nadal finally wins GOLD_Rio 2016",
+          name: "Nadal finally wins GOLD_Rio 2016.mp4",
+          duration: "1:00",
+        },
+
+        {
+          id: "a6",
+          title: "The BEST of Mondo Duplantis at the Olympics",
+          name: "The BEST of Mondo Duplantis at the Olympics.mp4",
+          duration: "6:05",
+        },
+
+        {
+          id: "a7",
+          title: "Lionel Messi at the Olympics!",
+          name: "Lionel Messi at the Olympics!.mp4",
+          duration: "6:43",
+        },
+      ];
+
+      data.forEach((video, i) => {
+        let video_element = `
+                <div class="video" data-id="${video.id}">
+                    <img src="images/play.svg" alt="">
+                    <p>${i + 1 > 9 ? i + 1 : "0" + (i + 1)}. </p>
+                    <h3 class="title">${video.title}</h3>
+                    <p class="time">${video.duration}</p>
+                </div>
+    `;
+        video_playlist.innerHTML += video_element;
+      });
+
+      let videos = document.querySelectorAll(".video");
+      videos[0].classList.add("active");
+      videos[0].querySelector("img").src = "images/pause.svg";
+
+      videos.forEach((selected_video) => {
+        selected_video.onclick = () => {
+          for (all_videos of videos) {
+            all_videos.classList.remove("active");
+            all_videos.querySelector("img").src = "images/play.svg";
+          }
+
+          selected_video.classList.add("active");
+          selected_video.querySelector("img").src = "images/pause.svg";
+
+          let match_video = data.find(
+            (video) => video.id == selected_video.dataset.id
+          );
+          main_video.src = "videos/" + match_video.name;
+          main_video_title.innerHTML = match_video.title;
+        };
+      });
+    </script>
+    <script>
+      main_video.src = "videos/" + data[0].name;
+      main_video_title.innerHTML = data[0].title;
+      main_video.autoplay = false;
+    </script>
+  </body>
+</html>
